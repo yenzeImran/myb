@@ -1,0 +1,1 @@
+ALTER TABLE `organization` ADD `initial_capital` real DEFAULT 0 NOT NULL;

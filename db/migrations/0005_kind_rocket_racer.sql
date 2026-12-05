@@ -1,0 +1,1 @@
+ALTER TABLE `organization` ADD `currency` text DEFAULT 'UGX' NOT NULL;
