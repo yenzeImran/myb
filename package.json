@@ -13,9 +13,9 @@
     "tauri": "tauri",
     "tauri:prepare-dist": "node scripts/prepare-tauri-dist.mjs",
     "tauri:dev": "tauri dev",
-    "tauri:android:init": "tauri android init",
+    "tauri:android:init": "tauri android init --ci",
     "tauri:android:dev": "tauri android dev",
-    "tauri:android:build": "tauri android build --debug",
+    "tauri:android:build": "tauri android build --debug --apk --split-per-abi --target aarch64 armv7",
     "tauri:build:windows": "npm run tauri:prepare-dist && tauri build --debug --bundles nsis,msi"
   },
   "dependencies": {

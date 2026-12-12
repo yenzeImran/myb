@@ -58,7 +58,19 @@ npm run tauri:android:init
 npm run tauri:android:build
 ```
 
-The unsigned debug APK is written below `src-tauri/gen/android/app/build/outputs/apk/`.
+The unsigned debug APK is written below `src-tauri/gen/android/app/build/outputs/apk/`. The build produces separate ARMv7 and ARM64 APKs for Android 11 phones.
+
+### Installing on Android 11
+
+1. Enable **Install unknown apps** for the app used to open the APK (Files, Chrome, or email).
+2. Download the APK matching the phone architecture: ARM64 APK for modern phones, ARMv7 APK for older 32-bit phones.
+3. If an existing version is installed, uninstall it first; a conflicting debug signature or package is a common “App not installed” cause.
+4. To inspect compatibility or ABI errors from a USB-connected phone:
+
+```bash
+adb install-multiple -r path/to/app.apk
+adb logcat -d -s PackageInstaller
+```
 
 ### Desktop development
 
